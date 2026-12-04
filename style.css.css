@@ -1,0 +1,283 @@
+:root {
+  /* Три ключові кольори: білий, ніжно-рожевий, яскравий рожевий */
+  --color-white: #ffffff;
+  --color-pink-soft: #fce7f3;
+  --color-pink-bright: #ec4899;
+
+  /* Допоміжні відтінки на основі палітри */
+  --text-main: #2b1922;
+  --text-muted: #6b4c5b;
+  --glass-bg: rgba(255, 255, 255, 0.58);
+  --glass-border: rgba(255, 255, 255, 0.85);
+  --glass-shadow: 0 10px 30px rgba(236, 72, 153, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: var(--text-main);
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--color-white) 0%, var(--color-pink-soft) 100%);
+  line-height: 1.6;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Мінімалістичні напівпрозорі фігури на фоні */
+.bg-shapes {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.glass-shape {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.shape-1 {
+  width: 340px;
+  height: 340px;
+  top: -80px;
+  right: -60px;
+  background: radial-gradient(circle, rgba(236, 72, 153, 0.22), rgba(252, 231, 243, 0.1));
+}
+
+.shape-2 {
+  width: 260px;
+  height: 260px;
+  bottom: 8%;
+  left: -70px;
+  background: radial-gradient(circle, rgba(236, 72, 153, 0.16), rgba(255, 255, 255, 0.2));
+}
+
+.shape-3 {
+  width: 140px;
+  height: 140px;
+  top: 42%;
+  right: 12%;
+  border-radius: 28px;
+  transform: rotate(18deg);
+  background: rgba(255, 255, 255, 0.35);
+}
+
+/* Основний контейнер */
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 48px 20px 32px;
+}
+
+/* Базовий стиль скляної картки */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: 22px;
+  box-shadow: var(--glass-shadow);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Головний блок (Hero) */
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 36px;
+  margin-bottom: 40px;
+}
+
+.avatar-glass {
+  flex-shrink: 0;
+  width: 88px;
+  height: 88px;
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--color-white);
+  background: linear-gradient(135deg, var(--color-pink-bright), #f472b6);
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 8px 20px rgba(236, 72, 153, 0.25);
+}
+
+.glass-badge {
+  display: inline-block;
+  padding: 4px 14px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-pink-bright);
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(236, 72, 153, 0.25);
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+h1 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 2.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+  color: var(--text-main);
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 1rem;
+  max-width: 600px;
+}
+
+/* Секції */
+.section {
+  margin-bottom: 40px;
+}
+
+.section-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 18px;
+  padding-left: 4px;
+  color: var(--text-main);
+}
+
+/* Сітка інтересів */
+.grid-interests {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px;
+}
+
+.interest-card {
+  padding: 22px;
+}
+
+.interest-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(236, 72, 153, 0.45);
+  box-shadow: 0 14px 32px rgba(236, 72, 153, 0.14);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: var(--color-pink-bright);
+  flex-shrink: 0;
+}
+
+.interest-card h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.interest-card p {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+/* Сітка корисних посилань */
+.grid-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px;
+}
+
+.link-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  padding: 22px;
+}
+
+.link-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-pink-bright);
+  background: rgba(255, 255, 255, 0.78);
+}
+
+.link-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.link-domain {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--color-pink-bright);
+}
+
+.arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-size: 0.9rem;
+  color: var(--color-pink-bright);
+  background: rgba(252, 231, 243, 0.8);
+  border: 1px solid rgba(236, 72, 153, 0.2);
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.link-card:hover .arrow {
+  background-color: var(--color-pink-bright);
+  color: var(--color-white);
+  transform: translate(2px, -2px);
+}
+
+.link-card p {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+/* Футер */
+.footer {
+  text-align: center;
+  padding-top: 12px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* Адаптивність для смартфонів */
+@media (max-width: 640px) {
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    padding: 28px 20px;
+    gap: 18px;
+  }
+
+  h1 {
+    font-size: 1.85rem;
+  }
+}
